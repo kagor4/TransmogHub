@@ -240,9 +240,15 @@ end
 
 function Net:Join()
 	if self:UpdateChannel() then
+		self.joinDeferred = nil
 		HideChannelFromChat()
 		return true
 	end
+	if (InCombatLockdown and InCombatLockdown()) or self:IsLocked() then
+		self.joinDeferred = true
+		return false
+	end
+	self.joinDeferred = nil
 	local join = JoinTemporaryChannel or JoinPermanentChannel
 	if join then pcall(join, CHANNEL_NAME) end
 	C_Timer.After(2, function()
@@ -2356,7 +2362,9 @@ function Net:Start()
 	-- Раз в минуту: канал на месте? новые друзья в игре?
 	C_Timer.NewTicker(60, function()
 		CleanupPartial()
-		if self.connectedOnce and not self:UpdateChannel() then self:Join() end
+		if self.joinDeferred or (self.connectedOnce and not self:UpdateChannel()) then
+			if self:Join() then self:OnConnected() end
+		end
 		self:GreetFriends()
 	end)
 end
