@@ -1,14 +1,14 @@
 -- Официальный чарт Transmog Hub. Файл создаётся автоматически (tools/charts/build.lua), не правьте руками.
 TransmogHub_ChartsForever = {
-	date = "2026-12-07",
-	t = 1796676632,
+	date = "2026-12-08",
+	t = 1796758529,
 	version = 1,
 	minVotes = 1,
 	activeVoters = 2,
 	regions = { "eu" },
 	hallInTop = true,
-	top = { "n6b0483fae6e03524002", "n6b0b04fe7e0c4e08002", "n6b08aa11f25b4d91002", "n6b03106ee7175eeb001", "n6b0ef3d541f14068008", "n6b086b75bf235101004", "n6af80ed9502b3150002", "n6b1033a4fefaae09002", "n6b10a9f26c44b15c002", "n6b0e13217c1ece08002", "n6b0ef16516aecd11002", "n6b0f0f2271fa4963002", "n6b102bf617b9d7b7001", "n6b104a29936df2c6002", "n6b104b27b114b8b9004", "n6af4d16bf2b67b88002", "n6b048c9ba0bbadff002", "n6b0323b2d8d056fb004", "n6afc362a3b3a2dda002", "n6af68bf216d79292002", "n6b05d8e4e4c8de48004", "n6b077c3da338a790002", "n6afdcbfd20ad7b0d002", "n6b0589daab255767004", "n6b05e9d253a71033002", "n6af4aeead93656c6002", "n6b0ef2587bbe85d1004", "n6af6f3cbdf6c3df3002", "n6b0ef313188b4352006", "n6b05d8ba399f2069002", "n6b0872560ad4241b002", "n6af86631c8e578a6002", "n6af2006fdde6538d002", "n6af894193d8eb85e002", "n6afad4505e1d1f72002", "n6af850a82b92d1dc002" },
-	trending = { "n6afc362a3b3a2dda002", "n6af6f3cbdf6c3df3002", "n6b0483fae6e03524002", "n6af2006fdde6538d002", "n6b05e9d253a71033002", "n6af80ed9502b3150002", "n6af4aeead93656c6002", "n6b086b75bf235101004", "n6b0b04fe7e0c4e08002", "n6b048c9ba0bbadff002", "n6af4d16bf2b67b88002", "n6b05d8e4e4c8de48004", "n6b08aa11f25b4d91002", "n6af68bf216d79292002", "n6afdcbfd20ad7b0d002", "n6b0589daab255767004", "n6b05d8ba399f2069002", "n6af894193d8eb85e002", "n6afad4505e1d1f72002", "n6b0323b2d8d056fb004", "n6b0ef3d541f14068008", "n6b1033a4fefaae09002", "n6b10a9f26c44b15c002", "n6b0ef313188b4352006", "n6b0e13217c1ece08002", "n6b0ef16516aecd11002", "n6b03106ee7175eeb001", "n6af86631c8e578a6002", "n6b0ef2587bbe85d1004", "n6af850a82b92d1dc002", "n6b077c3da338a790002", "n6b0f0f2271fa4963002", "n6b102bf617b9d7b7001", "n6b104a29936df2c6002", "n6b104b27b114b8b9004", "n6b0872560ad4241b002" },
+	top = { "n6b0483fae6e03524002", "n6b08aa11f25b4d91002", "n6b0b04fe7e0c4e08002", "n6b0ef3d541f14068008", "n6b03106ee7175eeb001", "n6b086b75bf235101004", "n6b0e13217c1ece08002", "n6b0ef16516aecd11002", "n6af80ed9502b3150002", "n6b1033a4fefaae09002", "n6b10a9f26c44b15c002", "n6b0f0f2271fa4963002", "n6b102bf617b9d7b7001", "n6b104a29936df2c6002", "n6b104b27b114b8b9004", "n6af4d16bf2b67b88002", "n6b048c9ba0bbadff002", "n6b0323b2d8d056fb004", "n6b0ef2587bbe85d1004", "n6afc362a3b3a2dda002", "n6af68bf216d79292002", "n6b0ef313188b4352006", "n6b05d8e4e4c8de48004", "n6b077c3da338a790002", "n6afdcbfd20ad7b0d002", "n6b0589daab255767004", "n6b05e9d253a71033002", "n6af4aeead93656c6002", "n6af6f3cbdf6c3df3002", "n6b05d8ba399f2069002", "n6b0872560ad4241b002", "n6af86631c8e578a6002", "n6af2006fdde6538d002", "n6af894193d8eb85e002", "n6afad4505e1d1f72002", "n6af850a82b92d1dc002" },
+	trending = { "n6afc362a3b3a2dda002", "n6af6f3cbdf6c3df3002", "n6b0483fae6e03524002", "n6af2006fdde6538d002", "n6b05e9d253a71033002", "n6af80ed9502b3150002", "n6af4aeead93656c6002", "n6b086b75bf235101004", "n6b08aa11f25b4d91002", "n6b0b04fe7e0c4e08002", "n6b048c9ba0bbadff002", "n6af4d16bf2b67b88002", "n6b05d8e4e4c8de48004", "n6af68bf216d79292002", "n6afdcbfd20ad7b0d002", "n6b0589daab255767004", "n6b0ef3d541f14068008", "n6b05d8ba399f2069002", "n6af894193d8eb85e002", "n6afad4505e1d1f72002", "n6b0ef313188b4352006", "n6b0e13217c1ece08002", "n6b0ef16516aecd11002", "n6b0323b2d8d056fb004", "n6b0ef2587bbe85d1004", "n6b1033a4fefaae09002", "n6b10a9f26c44b15c002", "n6b03106ee7175eeb001", "n6af86631c8e578a6002", "n6af850a82b92d1dc002", "n6b077c3da338a790002", "n6b0872560ad4241b002", "n6b0f0f2271fa4963002", "n6b102bf617b9d7b7001", "n6b104a29936df2c6002", "n6b104b27b114b8b9004" },
 	tags = {
 	},
 	hof = {
@@ -53,7 +53,7 @@ TransmogHub_ChartsForever = {
 		{ "Vivienne Ravencroft", 155 },
 		{ "Fae Moonstruck", 144 },
 		{ "Julcia Twitter", 140 },
-		{ "Sancho Larrosa", 133 },
+		{ "Sancho Larrosa", 139 },
 		{ "Милки Вейка", 130 },
 		{ "Suki Tiamo", 124 },
 		{ "Mutter Sohn", 120 },
@@ -615,7 +615,7 @@ TransmogHub_ChartsForever = {
 		["Pyrgoroth Twitch"] = { pct_board_10 = 1, pct_board_25 = 1, pct_top_25 = 1, top_10 = 1, trend_10 = 1 },
 		["Reaper Fury"] = { pct_board_25 = 1 },
 		["Rikki Luna"] = { pct_board_25 = 1 },
-		["Sancho Larrosa"] = { board_10 = 2, pct_board_10 = 1, pct_board_25 = 1, pct_top_25 = 1, top_10 = 1 },
+		["Sancho Larrosa"] = { board_10 = 2, pct_board_10 = 1, pct_board_25 = 1, pct_top_25 = 1, top_10 = 1, trend_10 = 1 },
 		["Sauron Theconqueror"] = { board_10 = 2, pct_board_10 = 1, pct_board_25 = 1 },
 		["Sayiu Senrigan"] = { pct_board_10 = 1, pct_board_25 = 1 },
 		["Seb Soteria"] = { pct_board_25 = 1 },
