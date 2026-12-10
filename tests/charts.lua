@@ -49,6 +49,7 @@ for i = 1, 25 do
 	scores["Игрок" .. i .. "-Гордунни"] = { points = 0, earned = 1, mask = Mask({ 1 }), t = NOW - DAY }
 end
 scores["Хвастун-Гордунни"] = { points = 0, earned = 2, mask = Mask({ 1, 39 }), t = NOW - DAY } -- 39 = top_1
+scores["Будущий-Гордунни"] = { points = 0, earned = 2, mask = Mask({ 1, 39 }), t = 4294967295 }
 -- первооткрыватель: hid_neighbours (num 59, его проверяет аддон) найден раньше у Игрок1, позже у Игрок2
 local function Pad36(n, w)
 	local d, o = "0123456789abcdefghijklmnopqrstuvwxyz", ""
@@ -173,6 +174,7 @@ assert(not chartText:find("raid_midnight\"? *,") and not chartText:find("c_red,r
 -- очки: «Хвастун» не получил 100 за top_1
 local pts = {}
 for _, e in ipairs(c.board) do pts[e[1]] = e[2] end
+assert(pts["Будущий-Гордунни"] == nil, "future score excluded from official board")
 assert(pts["Хвастун-Гордунни"] == pts["Игрок3-Гордунни"], "fake top_1 gives no points: " .. tostring(pts["Хвастун-Гордунни"]))
 assert(pts["Игрок1-Гордунни"] > pts["Игрок2-Гордунни"], "first finder gets more")
 
