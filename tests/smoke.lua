@@ -1745,7 +1745,10 @@ end
 do
 	local saved = TH.db.net.scores
 	TH.db.net.scores = {}
-	local now = time()
+	local now = Net.Now()
+	local future = "Будущий-Гордунни"
+	TH.db.net.scores[future] = { points = 9999, earned = 1, t = 4294967295 }
+	assert(not Net:StoreScore("Другой-Гордунни", { points = 9999, earned = 1, t = 4294967295 }), "future score rejected")
 	for i = 1, 130 do TH.db.net.scores["Игрок" .. i .. "-Гордунни"] = { points = 1000 - i, earned = 1, t = now } end
 	TH.db.net.scores[TH.db.leader.char or Net.Me()] = { points = 1, earned = 1, t = now }
 	TH.UI:SetView("achievements")
