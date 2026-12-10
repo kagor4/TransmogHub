@@ -907,12 +907,19 @@ local function ScoreBody(s)
 		s.title and Enc(s.title) or "", s.tiers or "", s.found or "" }, ",")
 end
 
+-- Час допускает небольшое расхождение времени и несколько отправок за секунду.
+function Net.IsScoreTimeValid(entry, now)
+	local t = type(entry) == "table" and entry.t
+	return type(t) == "number" and t > 0 and t <= now + 3600
+end
+
 function Net:StoreScore(name, entry)
-	if TH:IsBanned(name) and not (entry and entry.removed) then return false end
-	if not (name and entry and entry.t) then return false end
+	local now = Now()
+	if not name or not Net.IsScoreTimeValid(entry, now) then return false end
+	if TH:IsBanned(name) and not entry.removed then return false end
 	local scores = DB().scores
 	local old = scores[name]
-	if old then
+	if Net.IsScoreTimeValid(old, now) then
 		if old.t > entry.t then return false end
 		-- одинаковое время: побеждает «большая» запись, чтобы все пришли к одному
 		if old.t == entry.t and ScoreKey(entry) <= ScoreKey(old) then return false end
@@ -1049,7 +1056,7 @@ function Net:Prune()
 		for i = MAX_TAG_SUGGESTIONS + 1, #texts do db.tagSuggest[texts[i][1]] = nil end
 	end
 	for name, s in pairs(db.scores) do
-		if now - s.t > SCORE_TTL then db.scores[name] = nil end
+		if not Net.IsScoreTimeValid(s, now) or now - s.t > SCORE_TTL then db.scores[name] = nil end
 	end
 	for name, a in pairs(db.appeals) do
 		if now - a[1] > REPORT_TTL then db.appeals[name] = nil end
@@ -1169,13 +1176,14 @@ end
 -- entry: { points, earned, best, mask } или nil — выйти из рейтинга
 function Net:SendScore(entry)
 	-- время всегда растёт, даже при двух отправках в одну секунду
-	local old = DB().scores[Net.Me()]
-	local t = math.max(Now(), old and old.t + 1 or 0)
+	local old, now = DB().scores[Net.Me()], Now()
+	local t = Net.IsScoreTimeValid(old, now) and math.max(now, old.t + 1) or now
 	entry = entry and { points = entry.points, earned = entry.earned, best = entry.best, mask = entry.mask,
 		avatar = entry.avatar, title = entry.title, tiers = entry.tiers, found = entry.found, t = t }
 		or { removed = true, t = t }
-	self:StoreScore(Net.Me(), entry)
-	self:Send("L" .. ScoreBody(entry))
+	if self:StoreScore(Net.Me(), entry) then
+		self:Send("L" .. ScoreBody(entry))
+	end
 end
 
 function Net:Unpublish(setId)
@@ -1272,9 +1280,9 @@ local function CollectSince(since)
 		end
 		if #fresh > 0 then batches[#batches + 1] = { "Y", text, fresh } end
 	end
-	local scores = {}
+	local scores, now = {}, Now()
 	for name, s in pairs(db.scores) do
-		if s.t > since then scores[#scores + 1] = ScoreEntry(name, s) end
+		if Net.IsScoreTimeValid(s, now) and s.t > since then scores[#scores + 1] = ScoreEntry(name, s) end
 	end
 	if #scores > 0 then batches[#batches + 1] = { "Z", "s", scores } end
 	local presence = {}

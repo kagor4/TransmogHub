@@ -84,6 +84,13 @@ TH:ADDON_LOADED("TransmogHub")
 local db = TH.db
 db.hidden = {} -- личные «скрыть» модератора на чарт не влияют
 
+local function DiscardInvalidScores(net)
+	for name, score in pairs(net.scores or {}) do
+		if not TH.Net.IsScoreTimeValid(score, now) then net.scores[name] = nil end
+	end
+end
+DiscardInvalidScores(db.net)
+
 -- снимки других регионов: образы, оценки, очки и отметки «в сети» — к основной базе
 local regionOf = {} -- [имя игрока] = регион (для отметок «в сети» и знакомых из каталога)
 for tag, path in (extraArg or ""):gmatch("(%a+)=([^,]+)") do
@@ -110,6 +117,7 @@ local function Latest(net)
 end
 for _, entry in ipairs(otherNets) do
 	local tag, other = entry[1], entry[2]
+	DiscardInvalidScores(other)
 	if now - Latest(other) <= REGION_FRESH then covered[tag] = true end
 	do
 		for id, set in pairs(other.sets or {}) do
