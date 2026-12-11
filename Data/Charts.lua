@@ -1,7 +1,7 @@
 -- Официальный чарт Transmog Hub. Файл создаётся автоматически (tools/charts/build.lua), не правьте руками.
 TransmogHub_Charts = {
-	date = "2026-12-10",
-	t = 1796945770,
+	date = "2026-12-11",
+	t = 1797033468,
 	version = 1,
 	minVotes = 1,
 	activeVoters = 0,
@@ -66,6 +66,7 @@ TransmogHub_Charts = {
 		{ "Vaegr-ArgentDawn", 10 },
 		{ "Darksting-Turalyon", 5 },
 		{ "Ewsyde-Alonsus", 5 },
+		{ "Méphïrøx-Archimonde", 5 },
 		{ "Ozric-Darkspear", 5 },
 		{ "Satedany-Blackmoore", 5 },
 		{ "Syllaise-Moonglade", 5 },
