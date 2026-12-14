@@ -913,9 +913,38 @@ function Net.IsScoreTimeValid(entry, now)
 	return type(t) == "number" and t > 0 and t <= now + 3600
 end
 
+-- В сетевых записях Forever отбрасываем обрезанные и повреждённые имена.
+local function IsForeverScoreName(name)
+	if not TH:IsCharName(name) or name:find("%c") or name:find("\239\191\189", 1, true) then return false end
+	local i = 1
+	while i <= #name do
+		local first = name:byte(i)
+		if first < 0x80 then
+			i = i + 1
+		else
+			local width = first < 0xE0 and 2 or (first < 0xF0 and 3 or 4)
+			local second = name:byte(i + 1)
+			if first < 0xC2 or first > 0xF4 or not second then return false end
+			local low = first == 0xE0 and 0xA0 or (first == 0xF0 and 0x90 or 0x80)
+			local high = first == 0xED and 0x9F or (first == 0xF4 and 0x8F or 0xBF)
+			if second < low or second > high then return false end
+			for offset = 2, width - 1 do
+				local byte = name:byte(i + offset)
+				if not byte or byte < 0x80 or byte > 0xBF then return false end
+			end
+			i = i + width
+		end
+	end
+	return true
+end
+
+function Net.IsScoreEntryValid(name, entry, now)
+	return name ~= nil and Net.IsScoreTimeValid(entry, now) and (not TH.FOREVER or IsForeverScoreName(name))
+end
+
 function Net:StoreScore(name, entry)
 	local now = Now()
-	if not name or not Net.IsScoreTimeValid(entry, now) then return false end
+	if not Net.IsScoreEntryValid(name, entry, now) then return false end
 	if TH:IsBanned(name) and not entry.removed then return false end
 	local scores = DB().scores
 	local old = scores[name]
@@ -1056,7 +1085,7 @@ function Net:Prune()
 		for i = MAX_TAG_SUGGESTIONS + 1, #texts do db.tagSuggest[texts[i][1]] = nil end
 	end
 	for name, s in pairs(db.scores) do
-		if not Net.IsScoreTimeValid(s, now) or now - s.t > SCORE_TTL then db.scores[name] = nil end
+		if not Net.IsScoreEntryValid(name, s, now) or now - s.t > SCORE_TTL then db.scores[name] = nil end
 	end
 	for name, a in pairs(db.appeals) do
 		if now - a[1] > REPORT_TTL then db.appeals[name] = nil end
@@ -1282,7 +1311,7 @@ local function CollectSince(since)
 	end
 	local scores, now = {}, Now()
 	for name, s in pairs(db.scores) do
-		if Net.IsScoreTimeValid(s, now) and s.t > since then scores[#scores + 1] = ScoreEntry(name, s) end
+		if Net.IsScoreEntryValid(name, s, now) and s.t > since then scores[#scores + 1] = ScoreEntry(name, s) end
 	end
 	if #scores > 0 then batches[#batches + 1] = { "Z", "s", scores } end
 	local presence = {}
