@@ -28,6 +28,18 @@ assert(not TH:IsCharName("Шамыч Кагор,Андрей Целофанов"
 TH.db = TH.db or {}
 TH.db.net = { sets = { a = { author = "Кагор Палович" }, b = { author = "Андрей Целофанов" }, c = { author = "Андрей Петров" } },
 	scores = {}, follows = {}, votes = {}, modBlocks = {} }
+-- Рейтинг принимает имена Forever и отбрасывает повреждённые строки из сохранений.
+do
+	local now = Net.Now()
+	local score = { points = 10, earned = 1, t = now }
+	assert(Net.IsScoreEntryValid("Вера Летняя", score, now))
+	assert(Net.IsScoreEntryValid("Élodie Ashbourne", score, now))
+	for _, name in ipairs({ "Сломанное имя из нескольких слов", string.rep("a", 65) .. " Name",
+		"Сломанное Имя\255", "Обрезанное Имя\208", "Имя Фамилия\239\191\189" }) do
+		assert(not Net.IsScoreEntryValid(name, score, now), "malformed score name accepted")
+	end
+end
+
 assert(TH:ResolvePlayerName("  кагор   палович ") == "Кагор Палович")
 local name, found = TH:ResolvePlayerName("Кагор")
 assert(name == "Кагор Палович" and found)

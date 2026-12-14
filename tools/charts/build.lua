@@ -86,7 +86,7 @@ db.hidden = {} -- личные «скрыть» модератора на чар
 
 local function DiscardInvalidScores(net)
 	for name, score in pairs(net.scores or {}) do
-		if not TH.Net.IsScoreTimeValid(score, now) then net.scores[name] = nil end
+		if not TH.Net.IsScoreEntryValid(name, score, now) then net.scores[name] = nil end
 	end
 end
 DiscardInvalidScores(db.net)

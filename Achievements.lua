@@ -1533,7 +1533,7 @@ function TH:GetLeaderboard(friendsOnly, query)
 		-- свои прочие персонажи — старые записи, пока они не убраны из сети
 		local stale = self.db.myChars[name] and name ~= leader.char
 		local hidden = self.db.hidden[self.PLAYER_REPORT_PREFIX .. name] or self:IsPlayerBlocked(name)
-		if self.Net.IsScoreTimeValid(s, now) and not s.removed and not stale and not hidden then
+		if self.Net.IsScoreEntryValid(name, s, now) and not s.removed and not stale and not hidden then
 			local points, earned, best = s.points, s.earned, s.best
 			if s.mask then points, earned, best = self:ScoreFromMask(s.mask, s.tiers) end
 			-- с официальным чартом очки — из него; кого ещё не проверили, ставим ниже
