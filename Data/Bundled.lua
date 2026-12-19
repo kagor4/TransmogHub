@@ -2,7 +2,7 @@
 -- Файл собирает tools/charts/build.lua из снимка базы модератора, не правьте руками.
 TransmogHub_Bundled = {
 	schema = 1,
-	generated = 1797600427,
+	generated = 1797684548,
 	sets = {
 		{ id = "n6ad14375a9ae022b002", name = "Класик Эльф", author = "Кискилисички-Гордунни", created = 1792099189, tags = { "mage" }, items = { [1] = { 88918 }, [3] = { 190152 }, [5] = { 190148 }, [6] = { 190150 }, [7] = { 190156 }, [8] = { 190153 }, [9] = { 190157 }, [10] = { 190155 }, [15] = { 225046 }, [16] = { 15589 } }, race = 4, sex = 1, class = "DRUID", rating = { avg = 3.817, n = 1, dist = { 1, 0, 0, 1, 1 } } },
 		{ id = "n6ad2030379259173002", name = "Кирии", author = "Шунша-Гордунни", created = 1792148226, tags = { "light", "holy", "c_white" }, items = { [1] = { 115993 }, [3] = { 77343 }, [5] = { 115998 }, [6] = { 115995 }, [7] = { 115994 }, [8] = { 115991 }, [9] = { 115996 }, [10] = { 115992 }, [15] = { 113552 }, [16] = { 285320, nil, 5360 }, [17] = { 78648 } }, desc = "ШЛ", race = 11, sex = 1, class = "SHAMAN", rating = { avg = 4.353, n = 1, dist = { 0, 1, 0, 0, 1 } } },
@@ -73,21 +73,5 @@ TransmogHub_Bundled = {
 		{ "Agriuze-ArgentDawn", "A", 1796428800 },
 		{ "Ninea-ArgentDawn", "A", 1796428800 },
 		{ "Valfreja-ArgentDawn", "A", 1796428800 },
-		{ "Oldfarthi-Turalyon", "A", 1796428800 },
-		{ "Korolak-ArgentDawn", nil, 1796428800 },
-		{ "Perimortem-Turalyon", "H", 1796428800 },
-		{ "Kairo-Xavius", "H", 1796428800 },
-		{ "Awehyuhaseh-Turalyon", "A", 1796428800 },
-		{ "Durendil-Medivh", "H", 1796428800 },
-		{ "Azaghall-Turalyon", "A", 1796428800 },
-		{ "Putridum-Turalyon", "H", 1796428800 },
-		{ "Ranzak-Turalyon", "A", 1796428800 },
-		{ "Asjera-Turalyon", "H", 1796342400 },
-		{ "Lisilena-DarkmoonFaire", "A", 1796342400 },
-		{ "Shamanista-Turalyon", "A", 1796342400 },
-		{ "Арсия-Гордунни", "A", 1796342400 },
-		{ "Старфина-Гордунни", "A", 1796342400 },
-		{ "Shortassi-Turalyon", "A", 1796342400 },
-		{ "Simsalabimm-Turalyon", "A", 1796342400 },
 	},
 }
