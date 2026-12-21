@@ -1,7 +1,7 @@
 -- Официальный чарт Transmog Hub. Файл создаётся автоматически (tools/charts/build.lua), не правьте руками.
 TransmogHub_Charts = {
-	date = "2026-12-20",
-	t = 1797771280,
+	date = "2026-12-21",
+	t = 1797869915,
 	version = 1,
 	minVotes = 1,
 	activeVoters = 0,
