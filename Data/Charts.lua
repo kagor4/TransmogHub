@@ -1,14 +1,14 @@
 -- Официальный чарт Transmog Hub. Файл создаётся автоматически (tools/charts/build.lua), не правьте руками.
 TransmogHub_Charts = {
-	date = "2026-12-23",
-	t = 1798035927,
+	date = "2026-12-24",
+	t = 1798122382,
 	version = 1,
 	minVotes = 1,
 	activeVoters = 0,
 	regions = { "eu" },
 	hallInTop = true,
 	top = { "n6ad700f9877394ce008", "n6ad722821eefa0d1004", "n6adf447f5eb0d8e1006", "n6ae9ab600b09733a002", "n6aec62b551bb6c6b004", "n6ad28bf4b7052d73008", "n6ad22b2f31bca93e002", "n6adde39b6c890761002", "n6b17fd5d5dd35ea2002", "n6b1e4baeb6223bd0002", "n6ad4d594f4c0d409004", "n6ad6ffe133bdc341004", "n6ad738fc2a7c752f002", "n6ad2030379259173002", "n6ad20ce2e7b2219e004", "n6ad5b9f1516ef7f3002", "n6ad5bab5ce86ac68004", "n6ad7001de93056c6006", "n6adf4374d1b0083e002", "n6ae9abde807e9484002", "n6aec6275eebb9fc8002", "n6ad6ff9eb1880926002", "n6ad7027e8a1ffa1b00a", "n6ad14375a9ae022b002", "n6ad4d0a54e0f1322002", "n6aeb0c252b4a5ff6002", "n6ad289f966d80293003", "n6aec62d8d623b57e006", "n6ad229c60db90c82002", "n6ad2816a9e818070002", "n6ad28b9dc5d7c14d006", "n6ad22a9b6a22b15f002" },
-	trending = { "n6ae9ab600b09733a002", "n6ae9abde807e9484002", "n6ad700f9877394ce008", "n6b17fd5d5dd35ea2002", "n6b1e4baeb6223bd0002", "n6aec62b551bb6c6b004", "n6aec6275eebb9fc8002", "n6aeb0c252b4a5ff6002", "n6aec62d8d623b57e006", "n6ad722821eefa0d1004", "n6adf447f5eb0d8e1006", "n6ad28bf4b7052d73008", "n6ad22b2f31bca93e002", "n6adde39b6c890761002", "n6ad4d594f4c0d409004", "n6ad6ffe133bdc341004", "n6ad738fc2a7c752f002", "n6ad2030379259173002", "n6ad20ce2e7b2219e004", "n6ad5b9f1516ef7f3002", "n6ad5bab5ce86ac68004", "n6ad7001de93056c6006", "n6adf4374d1b0083e002", "n6ad6ff9eb1880926002", "n6ad7027e8a1ffa1b00a", "n6ad14375a9ae022b002", "n6ad4d0a54e0f1322002", "n6ad289f966d80293003", "n6ad229c60db90c82002", "n6ad2816a9e818070002", "n6ad28b9dc5d7c14d006", "n6ad22a9b6a22b15f002" },
+	trending = { "n6ad700f9877394ce008", "n6b17fd5d5dd35ea2002", "n6b1e4baeb6223bd0002", "n6ae9ab600b09733a002", "n6aec62b551bb6c6b004", "n6ae9abde807e9484002", "n6aec6275eebb9fc8002", "n6aeb0c252b4a5ff6002", "n6aec62d8d623b57e006", "n6ad722821eefa0d1004", "n6adf447f5eb0d8e1006", "n6ad28bf4b7052d73008", "n6ad22b2f31bca93e002", "n6adde39b6c890761002", "n6ad4d594f4c0d409004", "n6ad6ffe133bdc341004", "n6ad738fc2a7c752f002", "n6ad2030379259173002", "n6ad20ce2e7b2219e004", "n6ad5b9f1516ef7f3002", "n6ad5bab5ce86ac68004", "n6ad7001de93056c6006", "n6adf4374d1b0083e002", "n6ad6ff9eb1880926002", "n6ad7027e8a1ffa1b00a", "n6ad14375a9ae022b002", "n6ad4d0a54e0f1322002", "n6ad289f966d80293003", "n6ad229c60db90c82002", "n6ad2816a9e818070002", "n6ad28b9dc5d7c14d006", "n6ad22a9b6a22b15f002" },
 	tags = {
 	},
 	hof = {
@@ -138,6 +138,6 @@ TransmogHub_Charts = {
 		["Шунш-Гордунни"] = { pct_top_25 = 1, top_10 = 1 },
 		["Шунша-Гордунни"] = { hall_1 = 1, pct_top_25 = 1, top_10 = 1, trend_1 = 1, trend_10 = 1 },
 		["Шуншилла-Ревущийфьорд"] = { pct_top_25 = 1, top_10 = 1, trend_10 = 1 },
-		["Шуншуня-Гордунни"] = { pct_top_25 = 1, top_1 = 1, top_10 = 1, trend_10 = 1 },
+		["Шуншуня-Гордунни"] = { pct_top_25 = 1, top_1 = 1, top_10 = 1, trend_1 = 1, trend_10 = 1 },
 	},
 }
