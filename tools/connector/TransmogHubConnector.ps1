@@ -144,24 +144,33 @@ function Sync-Snapshot($config, $file, $path = "snapshots/TransmogHub.lua.gz") {
     Write-Log ("снимок базы выгружен: {0} ({1:N0} КБ)" -f $path, ($raw.Length / 1KB))
 }
 
-function Invoke-Sync {
-    $config = Read-Config
-    $files = Get-ChildItem -Path (Join-Path $config.WowPath "_retail_\WTF\Account\*\SavedVariables\TransmogHub.lua") -ErrorAction SilentlyContinue
+function Sync-Edition($config, $clientDir, $reportsDir, $isForever) {
+    $files = Get-ChildItem -Path (Join-Path $config.WowPath "$clientDir\WTF\Account\*\SavedVariables\TransmogHub.lua") -ErrorAction SilentlyContinue
     if (-not $files) {
-        Write-Log "Файлы TransmogHub.lua не найдены. Зайдите в игру персонажем-модератором хотя бы раз."
+        Write-Log "${clientDir}: файлы TransmogHub.lua не найдены."
         return
     }
+    $hasModerator = $false
+    $foreverSnapshot = $null
     $reports = @(); $decisions = @(); $tags = @(); $tagStats = @(); $appeals = @(); $ideas = @(); $stats = @(); $usage = @(); $usageNames = @()
     $snapshot = $null; $snapshotUs = $null
     foreach ($file in $files) {
         $text = Get-Content $file.FullName -Raw -Encoding UTF8
+        if ($text -cnotmatch '^\s*TransmogHubDB\s*=\s*\{') {
+            Write-Log "${clientDir}: пропущен повреждённый TransmogHub.lua."
+            continue
+        }
         # регион игры, который аддон записывает при входе: 1 — Америка, 3 — Европа
         $region = 0
         if ($text -match '\["region"\]\s*=\s*(\d+)') { $region = [int]$Matches[1] }
         $isModerator = $text -match '\["moderator"\]\s*=\s*true'
         # для чарта — свежайший файл аккаунта модератора. В нём базы всех регионов этой
         # учётной записи Battle.net (аддон хранит их по регионам), сборка их разделит
-        if ($isModerator) {
+        if ($isModerator) { $hasModerator = $true }
+        if ($isForever) {
+            if (-not $foreverSnapshot -or $file.LastWriteTime -gt $foreverSnapshot.LastWriteTime) { $foreverSnapshot = $file }
+        }
+        elseif ($isModerator) {
             if (-not $snapshot -or $file.LastWriteTime -gt $snapshot.LastWriteTime) { $snapshot = $file }
         }
         elseif ($region -eq 1) {
@@ -178,25 +187,31 @@ function Invoke-Sync {
         $usage += Get-SavedArray $text "modUsage"
         $usageNames += Get-SavedArray $text "modUsageNames"
     }
-    Sync-File $config "reports/reports.tsv" $reports "жалобы"
-    Sync-File $config "reports/decisions.tsv" $decisions "решения"
-    Sync-File $config "reports/tags.tsv" $tags "предложения тегов"
-    Sync-File $config "reports/tag-usage.tsv" $tagStats "статистика тегов"
-    Sync-File $config "reports/appeals.tsv" $appeals "обращения"
-    Sync-File $config "reports/ideas.tsv" $ideas "предложения"
-    Sync-File $config "reports/usage.tsv" $usage "статистика нажатий"
-    Sync-File $config "reports/usage-names.tsv" $usageNames "названия кнопок"
+    Sync-File $config "$reportsDir/reports.tsv" $reports "жалобы"
+    Sync-File $config "$reportsDir/decisions.tsv" $decisions "решения"
+    Sync-File $config "$reportsDir/tags.tsv" $tags "предложения тегов"
+    Sync-File $config "$reportsDir/tag-usage.tsv" $tagStats "статистика тегов"
+    Sync-File $config "$reportsDir/appeals.tsv" $appeals "обращения"
+    Sync-File $config "$reportsDir/ideas.tsv" $ideas "предложения"
+    Sync-File $config "$reportsDir/usage.tsv" $usage "статистика нажатий"
+    Sync-File $config "$reportsDir/usage-names.tsv" $usageNames "названия кнопок"
     # снимков много, поэтому файл на каждый месяц: reports/stats/2026-10.tsv
     foreach ($month in ($stats | ForEach-Object { $_.Substring(4, 7) } | Sort-Object -Unique)) {
-        Sync-File $config "reports/stats/$month.tsv" @($stats | Where-Object { $_.Substring(4, 7) -eq $month }) "статистика рейтингов $month"
+        Sync-File $config "$reportsDir/stats/$month.tsv" @($stats | Where-Object { $_.Substring(4, 7) -eq $month }) "статистика рейтингов $month"
+    }
+    if ($isForever) {
+        if (-not $hasModerator) { Write-Log "Forever: нет сохранения персонажа-модератора, журналы могут быть пустыми." }
+        if ($foreverSnapshot) { Sync-Snapshot $config $foreverSnapshot "snapshots/TransmogHub-forever.lua.gz" }
+        return
     }
     if ($snapshot) { Sync-Snapshot $config $snapshot } else { Write-Log "снимок базы - нет файла модератора" }
     if ($snapshotUs) { Sync-Snapshot $config $snapshotUs "snapshots/TransmogHub-us.lua.gz" }
-    # WoW Forever (клиент _forever_): своя сеть, свой каталог и чарт — свежайший файл
-    # аддона из папки Forever, snapshots/TransmogHub-forever.lua.gz
-    $forever = Get-ChildItem -Path (Join-Path $config.WowPath "_forever_\WTF\Account\*\SavedVariables\TransmogHub.lua") -ErrorAction SilentlyContinue |
-        Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    if ($forever) { Sync-Snapshot $config $forever "snapshots/TransmogHub-forever.lua.gz" }
+}
+
+function Invoke-Sync {
+    $config = Read-Config
+    Sync-Edition $config "_retail_" "reports" $false
+    Sync-Edition $config "_forever_" "forever/reports" $true
 }
 
 try {
